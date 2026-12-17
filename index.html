@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English 1314 — Talking About Your Weekend 週末英文表達練習</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            sage: {
+              DEFAULT: '#4A6B5D',
+              light: '#648879',
+              dark: '#395448',
+              soft: '#EEF3F0'
+            },
+            terracotta: {
+              DEFAULT: '#C87D55',
+              light: '#D9946F',
+              dark: '#A9633E',
+              soft: '#FBF1EB'
+            },
+            ink: {
+              DEFAULT: '#2F3431',
+              muted: '#666E69'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 6px 24px -8px rgba(47, 52, 49, 0.08)',
+            card: '0 2px 12px -4px rgba(47, 52, 49, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2F3431;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 3D Flashcard Flip Animation */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D1C7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8B2A6;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-soft text-sage">
+              Level A1–B1
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-terracotta-soft text-terracotta">
+              Shadowing #4
+            </span>
+          </div>
+          <h1 class="mt-1.5 text-lg sm:text-xl font-bold text-ink tracking-tight">
+            English 1314 — Talking About Your Weekend <span class="text-sage font-semibold">週末英文表達練習</span>
+          </h1>
+        </div>
+
+        <!-- Overall Practice Progress -->
+        <div class="w-full sm:w-64 bg-cream rounded-xl p-2.5 border border-stone-200/70">
+          <div class="flex items-center justify-between text-xs font-medium mb-1.5">
+            <span class="text-ink-muted">整體練習進度 Overall Progress</span>
+            <span id="progress-text" class="text-sage font-bold">0%</span>
+          </div>
+          <div class="w-full h-2 bg-stone-200/80 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-4 flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1" aria-label="Modules">
+        <button data-tab="shadowing" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-sage text-white shadow-sm">
+          1. 跟讀練習
+        </button>
+        <button data-tab="vocab" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-ink-muted hover:bg-stone-100">
+          2. 重點單字
+        </button>
+        <button data-tab="quiz" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-ink-muted hover:bg-stone-100">
+          3. 隨堂測驗
+        </button>
+        <button data-tab="speak-write" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-ink-muted hover:bg-stone-100">
+          4. 開口說 & 寫作
+        </button>
+        <button data-tab="checklist" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-ink-muted hover:bg-stone-100">
+          5. 複習清單
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Audio Warning Banner (shown only if speechSynthesis missing) -->
+    <div id="tts-warning" class="hidden mb-6 p-4 rounded-2xl bg-terracotta-soft border border-terracotta/30 text-sm text-terracotta-dark">
+      您的瀏覽器目前不支援語音朗讀功能（Web Speech API），建議使用 Chrome、Safari 或 Edge 以獲得最佳跟讀體驗。
+    </div>
+
+    <!-- MODULE 1: Shadowing Studio -->
+    <section id="tab-shadowing" class="tab-panel fade-in">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/60 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-ink">跟讀練習 Shadowing Studio</h2>
+            <p class="text-sm text-ink-muted mt-0.5">點擊「播放」聽發音並大聲跟著唸，練習完畢可標記「已練習 ✓」。</p>
+          </div>
+
+          <!-- Controls: Speed & Toggles -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Speed selector -->
+            <div class="inline-flex items-center bg-cream rounded-xl p-1 border border-stone-200/80">
+              <button id="speed-075" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-ink-muted">
+                0.75x 慢速
+              </button>
+              <button id="speed-100" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sage text-white shadow-sm">
+                1.0x 正常
+              </button>
+            </div>
+
+            <!-- Toggle Chinese -->
+            <button id="toggle-zh" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all bg-sage-soft text-sage border-sage/25">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              顯示中文翻譯
+            </button>
+
+            <!-- Toggle Chunks -->
+            <button id="toggle-chunks" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all bg-terracotta-soft text-terracotta border-terracotta/25">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              顯示語塊切分 (/)
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-5 flex flex-wrap gap-2" id="category-pills">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Sentences List -->
+      <div id="sentences-container" class="space-y-3">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- MODULE 2: Vocabulary Flashcards -->
+    <section id="tab-vocab" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/60 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-ink">重點單字 Key Vocabulary</h2>
+          <p class="text-sm text-ink-muted mt-0.5">點擊卡片即可翻面查看中文解釋，點擊喇叭圖示可聽取標準發音。</p>
+        </div>
+        <button id="flip-all-btn" class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream hover:bg-stone-200/60 text-ink border border-stone-200 transition-all">
+          全部翻面 / 重置
+        </button>
+      </div>
+
+      <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- MODULE 3: Interactive Quiz -->
+    <section id="tab-quiz" class="tab-panel hidden fade-in space-y-6">
+      <!-- Quiz Header -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/60">
+        <h2 class="text-lg font-bold text-ink">隨堂測驗 Interactive Quiz</h2>
+        <p class="text-sm text-ink-muted mt-0.5">完成以下三個小測驗，即時檢查你對本課句型與單字的掌握度。</p>
+      </div>
+
+      <!-- Section A: True or False -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/60">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-bold text-sage">A. 理解檢查 (True or False)</h3>
+          <span id="tf-score" class="text-xs font-bold px-3 py-1 rounded-full bg-cream text-ink-muted">尚未批改</span>
+        </div>
+        <div id="tf-container" class="space-y-4">
+          <!-- Injected by JS -->
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <button id="grade-tf" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sage text-white hover:bg-sage-dark transition-all">檢查答案</button>
+          <button id="reset-tf" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-ink hover:bg-stone-200/60 border border-stone-200 transition-all">重置</button>
+        </div>
+      </div>
+
+      <!-- Section B: Matching -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/60">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-bold text-sage">B. 單字配對 (Matching)</h3>
+          <span id="match-score" class="text-xs font-bold px-3 py-1 rounded-full bg-cream text-ink-muted">尚未批改</span>
+        </div>
+        <div class="mb-4 p-3 rounded-xl bg-cream border border-stone-200/70 text-xs sm:text-sm text-ink flex flex-wrap gap-x-4 gap-y-1.5">
+          <span><strong>A.</strong> Sleep In</span>
+          <span><strong>B.</strong> Go Blank</span>
+          <span><strong>C.</strong> Take It Easy</span>
+          <span><strong>D.</strong> Recharge</span>
+          <span><strong>E.</strong> Peaceful</span>
+        </div>
+        <div id="match-container" class="space-y-3">
+          <!-- Injected by JS -->
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <button id="grade-match" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sage text-white hover:bg-sage-dark transition-all">檢查答案</button>
+          <button id="reset-match" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-ink hover:bg-stone-200/60 border border-stone-200 transition-all">重置</button>
+        </div>
+      </div>
+
+      <!-- Section C: Fill in the Blanks -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/60">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-bold text-sage">C. 單字填空 (Fill in the Blanks)</h3>
+          <span id="fill-score" class="text-xs font-bold px-3 py-1 rounded-full bg-cream text-ink-muted">尚未批改</span>
+        </div>
+        <div class="mb-4 p-3 rounded-xl bg-terracotta-soft border border-terracotta/25 text-xs sm:text-sm text-ink">
+          <span class="font-semibold text-terracotta-dark mr-2">Word Bank：</span>
+          <span class="inline-flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 bg-white rounded-md border border-terracotta/20 font-medium">sleep in</span>
+            <span class="px-2 py-0.5 bg-white rounded-md border border-terracotta/20 font-medium">go blank</span>
+            <span class="px-2 py-0.5 bg-white rounded-md border border-terracotta/20 font-medium">take it easy</span>
+            <span class="px-2 py-0.5 bg-white rounded-md border border-terracotta/20 font-medium">recharge</span>
+            <span class="px-2 py-0.5 bg-white rounded-md border border-terracotta/20 font-medium">peaceful</span>
+          </span>
+        </div>
+        <div id="fill-container" class="space-y-3.5">
+          <!-- Injected by JS -->
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <button id="grade-fill" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sage text-white hover:bg-sage-dark transition-all">檢查答案</button>
+          <button id="reset-fill" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-ink hover:bg-stone-200/60 border border-stone-200 transition-all">重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: Speak & Write -->
+    <section id="tab-speak-write" class="tab-panel hidden fade-in space-y-6">
+      <!-- Conversation Questions -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/60">
+        <h2 class="text-lg font-bold text-ink">真實對話練習 Conversation Questions</h2>
+        <p class="text-sm text-ink-muted mt-0.5 mb-4">點擊「聽問題」，試著用你自己的話大聲回答這 5 個週末常見問題。</p>
+        <div id="questions-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Mini Writing Practice -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/60">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-ink">迷你寫作練習 Mini Writing Practice</h2>
+            <p class="text-sm text-ink-muted mt-0.5">寫下 3–5 個句子描述你的週末，點擊下方的句型開頭即可快速插入！</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-lg bg-cream text-ink-muted">句數：<strong id="sentence-count" class="text-sage">0</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-cream text-ink-muted">字數：<strong id="word-count" class="text-sage">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Sentence Starters -->
+        <div class="mb-3">
+          <p class="text-xs font-semibold text-ink-muted mb-2">句型開頭 Sentence Starters（點擊插入）：</p>
+          <div class="flex flex-wrap gap-2" id="starters-container">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <textarea id="writing-area" rows="5" placeholder="Write 3–5 sentences about your weekend here..."
+          class="w-full rounded-2xl border border-stone-200 bg-cream/60 p-4 text-sm sm:text-base text-ink focus:outline-none focus:ring-2 focus:ring-sage/40 focus:border-sage transition-all"></textarea>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex gap-2">
+            <button id="toggle-model-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-terracotta text-white hover:bg-terracotta-dark transition-all">
+              顯示參考範例 (Show Model Answer)
+            </button>
+            <button id="clear-writing-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-cream text-ink-muted hover:bg-stone-200/60 border border-stone-200 transition-all">
+              清除內容
+            </button>
+          </div>
+          <button id="read-writing-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-sage-soft text-sage hover:bg-sage hover:text-white transition-all flex items-center gap-1.5">
+            <span>🔊</span> 朗讀我寫的句子
+          </button>
+        </div>
+
+        <!-- Model Answer Box -->
+        <div id="model-answer-box" class="hidden mt-4 p-4 rounded-2xl bg-sage-soft border border-sage/20 fade-in">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-sage uppercase tracking-wide">Model Answer 參考範例</span>
+            <button id="play-model-btn" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-sage border border-sage/25 hover:bg-sage hover:text-white transition-all">
+              🔊 播放範例
+            </button>
+          </div>
+          <p class="text-sm sm:text-base font-medium text-ink leading-relaxed">
+            My weekend was simple but really nice. I mostly stayed home and recharged. I made coffee and had breakfast at home. I did not do much, but I felt better afterward.
+          </p>
+          <p class="text-sm text-ink-muted mt-2 leading-relaxed">
+            我的週末很簡單，但真的很棒。我大多待在家，好好恢復精神。我在家煮咖啡、吃早餐。我沒有做很多事，但之後感覺好多了。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 5: Review Checklist -->
+    <section id="tab-checklist" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-stone-200/60">
+        <h2 class="text-lg font-bold text-ink">複習清單 Review Checklist</h2>
+        <p class="text-sm text-ink-muted mt-0.5 mb-5">你的勾選進度會自動儲存在瀏覽器中，每次練習完都可以回來打勾！</p>
+
+        <div id="checklist-container" class="space-y-3">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Warm Closing Note -->
+        <div class="mt-8 p-5 rounded-2xl bg-terracotta-soft border border-terracotta/25 text-center">
+          <p class="text-base font-bold text-terracotta-dark mb-1">Keep going, one simple sentence at a time.</p>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            不需要每次都講出很複雜的英文，只要一句自然、清楚的句子，就能讓對話順暢地延續下去。你今天做得很好，繼續享受你的週末英文練習吧！
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200/70 bg-white/60 py-4 text-center text-xs text-ink-muted">
+    English 1314 Shadowing #4 — Talking About Your Weekend · Level A1–B1
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS
+    // =========================================================================
+    const categories = [
+      { id: 'core', label: '精選 10 句跟讀 (Core Shadowing)' },
+      { id: 'short', label: '簡短自然回答 (Short Answers)' },
+      { id: 'plans', label: '週末計畫 (Plans)' },
+      { id: 'sunday', label: '星期天做了什麼 (Sunday)' },
+      { id: 'feelings', label: '週末後感受 (Feelings)' }
+    ];
+
+    const sentencesData = {
+      core: [
+        { en: "My Sunday was simple but really nice.", chunk: "My Sunday was simple / but really nice.", zh: "我的星期天很簡單，但真的很棒。" },
+        { en: "Nothing special but I really enjoyed it.", chunk: "Nothing special / but I really enjoyed it.", zh: "沒什麼特別的事，但我真的很享受。" },
+        { en: "I had a slow and peaceful Sunday.", chunk: "I had / a slow and peaceful Sunday.", zh: "我過了一個慢慢來、很平靜的星期天。" },
+        { en: "I mostly stayed home and recharged.", chunk: "I mostly stayed home / and recharged.", zh: "我大多待在家，好好恢復精神。" },
+        { en: "I caught up on some sleep.", chunk: "I caught up / on some sleep.", zh: "我補了一些眠。" },
+        { en: "I want to take it easy today.", chunk: "I want to / take it easy today.", zh: "我今天想放輕鬆一點。" },
+        { en: "I slept in and felt really refreshed.", chunk: "I slept in / and felt really refreshed.", zh: "我睡晚了一點，覺得很恢復精神。" },
+        { en: "I read a few pages and listened to a podcast.", chunk: "I read a few pages / and listened to a podcast.", zh: "我讀了幾頁書，也聽了一個 podcast。" },
+        { en: "I did not do much, but I felt better afterward.", chunk: "I did not do much, / but I felt better afterward.", zh: "我沒有做很多事，但之後感覺好多了。" },
+        { en: "One sentence like that can help the conversation continue.", chunk: "One sentence like that / can help the conversation continue.", zh: "像這樣的一句話，就能幫助對話繼續下去。" }
+      ],
+      short: [
+        { en: "My Sunday was simple but really nice.", chunk: "My Sunday was simple / but really nice.", zh: "我的星期天很簡單，但真的很棒。" },
+        { en: "Nothing special but I really enjoyed it.", chunk: "Nothing special / but I really enjoyed it.", zh: "沒什麼特別的事，但我真的很享受。" },
+        { en: "I had a slow and peaceful Sunday.", chunk: "I had / a slow and peaceful Sunday.", zh: "我過了一個慢慢來、很平靜的星期天。" },
+        { en: "I mostly stayed home and recharged.", chunk: "I mostly stayed home / and recharged.", zh: "我大多待在家，好好恢復精神。" },
+        { en: "I caught up on some sleep.", chunk: "I caught up / on some sleep.", zh: "我補了一些眠。" },
+        { en: "It was exactly the kind of day I needed.", chunk: "It was exactly / the kind of day I needed.", zh: "這正是我需要的那種日子。" },
+        { en: "It felt like a normal day, but in a good way.", chunk: "It felt like a normal day, / but in a good way.", zh: "感覺就像平常的一天，但是是很舒服的那種。" }
+      ],
+      plans: [
+        { en: "I am planning a quiet Sunday.", chunk: "I am planning / a quiet Sunday.", zh: "我計畫過一個安靜的星期天。" },
+        { en: "I want to take it easy today.", chunk: "I want to / take it easy today.", zh: "我今天想放輕鬆一點。" },
+        { en: "I might sleep in a little tomorrow.", chunk: "I might sleep in / a little tomorrow.", zh: "我明天可能會睡晚一點。" },
+        { en: "I am going to stay home and recharge.", chunk: "I am going to stay home / and recharge.", zh: "我打算待在家充電恢復精神。" },
+        { en: "I am going out for coffee and meeting some friends.", chunk: "I am going out for coffee / and meeting some friends.", zh: "我要出門喝咖啡、見幾個朋友。" },
+        { en: "I am going to make coffee and have breakfast at home.", chunk: "I am going to make coffee / and have breakfast at home.", zh: "我打算在家煮咖啡、吃早餐。" },
+        { en: "I do not want to do too much today.", chunk: "I do not want / to do too much today.", zh: "我今天不想做太多事情。" }
+      ],
+      sunday: [
+        { en: "I slept in and felt really refreshed.", chunk: "I slept in / and felt really refreshed.", zh: "我睡晚了一點，覺得很恢復精神。" },
+        { en: "I had a lazy morning.", chunk: "I had / a lazy morning.", zh: "我過了一個慵懶的早晨。" },
+        { en: "I made a simple breakfast for myself.", chunk: "I made a simple breakfast / for myself.", zh: "我為自己做了簡單的早餐。" },
+        { en: "I read a few pages and listened to a podcast.", chunk: "I read a few pages / and listened to a podcast.", zh: "我讀了幾頁書，也聽了一個 podcast。" },
+        { en: "I called my family in the afternoon.", chunk: "I called my family / in the afternoon.", zh: "我下午打電話給家人。" },
+        { en: "In the afternoon, I took my pet out for a walk.", chunk: "In the afternoon, / I took my pet out for a walk.", zh: "下午我帶寵物出去散步。" },
+        { en: "The weather was really comfortable.", chunk: "The weather / was really comfortable.", zh: "天氣非常舒服。" },
+        { en: "It made me feel more peaceful.", chunk: "It made me / feel more peaceful.", zh: "這讓我覺得更平靜了。" }
+      ],
+      feelings: [
+        { en: "I feel recharged.", chunk: "I feel / recharged.", zh: "我覺得充飽電了。" },
+        { en: "My mind feels a little lighter.", chunk: "My mind feels / a little lighter.", zh: "我的心情覺得輕鬆了一點。" },
+        { en: "I feel much lighter and happier.", chunk: "I feel much lighter / and happier.", zh: "我覺得輕鬆而且開心多了。" },
+        { en: "I think I really needed a day like that.", chunk: "I think I really needed / a day like that.", zh: "我想我真的很需要這樣的一天。" },
+        { en: "It was not that exciting, but it was really nice.", chunk: "It was not that exciting, / but it was really nice.", zh: "雖然沒有很刺激，但真的很棒。" },
+        { en: "I did not do much, but I felt better afterward.", chunk: "I did not do much, / but I felt better afterward.", zh: "我沒有做很多事，但之後感覺好多了。" },
+        { en: "I wish every Sunday felt like that.", chunk: "I wish every Sunday / felt like that.", zh: "真希望每個星期天都能像這樣。" },
+        { en: "That day made Monday feel easier.", chunk: "That day made Monday / feel easier.", zh: "那天讓星期一感覺輕鬆多了。" }
+      ]
+    };
+
+    const vocabData = [
+      { word: "Sleep In", ipa: "/sliːp ɪn/", zh: "睡晚一點、睡懶覺" },
+      { word: "Go Blank", ipa: "/ɡoʊ blæŋk/", zh: "腦袋一片空白" },
+      { word: "Awkward", ipa: "/ˈɔːkwərd/", zh: "尷尬的、不自在的" },
+      { word: "Take It Easy", ipa: "/teɪk ɪt ˈiːzi/", zh: "放輕鬆、慢慢來" },
+      { word: "Recharge", ipa: "/riːˈtʃɑːrdʒ/", zh: "恢復精神、充電" },
+      { word: "Catch Up On", ipa: "/kætʃ ʌp ɑːn/", zh: "補做、補上" },
+      { word: "Refreshed", ipa: "/rɪˈfreʃt/", zh: "感到恢復精神的" },
+      { word: "Peaceful", ipa: "/ˈpiːsfəl/", zh: "平靜的、安寧的" }
+    ];
+
+    const tfQuestions = [
+      { q: "The lesson teaches learners how to talk about weekends.", ans: true },
+      { q: "The speaker says “It was good” is wrong.", ans: false },
+      { q: "Learners should only listen in their heads.", ans: false },
+      { q: "The lesson includes sentences about Sunday plans.", ans: true },
+      { q: "One clearer sentence can help the conversation continue.", ans: true }
+    ];
+
+    const matchQuestions = [
+      { zh: "腦袋一片空白", ans: "B" },
+      { zh: "平靜的、安寧的", ans: "E" },
+      { zh: "放輕鬆、慢慢來", ans: "C" },
+      { zh: "睡晚一點、睡懶覺", ans: "A" },
+      { zh: "恢復精神、充電", ans: "D" }
+    ];
+
+    const fillQuestions = [
+      { before: "I want to ", after: " today.", ans: "take it easy" },
+      { before: "On Sunday, I like to stay home and ", after: ".", ans: "recharge" },
+      { before: "Sometimes my mind can ", after: " when I speak English.", ans: "go blank" },
+      { before: "I might ", after: " a little tomorrow.", ans: "sleep in" },
+      { before: "I had a slow and ", after: " Sunday.", ans: "peaceful" }
+    ];
+
+    const speakingQuestions = [
+      { en: "How was your weekend?", zh: "你的週末過得怎麼樣？" },
+      { en: "What did you do on Sunday?", zh: "你星期天做了什麼？" },
+      { en: "Did you stay home or go out?", zh: "你待在家，還是有出門？" },
+      { en: "How did you feel afterward?", zh: "之後你感覺如何？" },
+      { en: "What are your plans for this Saturday and Sunday?", zh: "這個星期六和星期天你有什麼計畫？" }
+    ];
+
+    const sentenceStarters = [
+      "My weekend was ",
+      "I mostly stayed home and ",
+      "I went out for ",
+      "I felt  afterward.",
+      "This weekend, I want to "
+    ];
+
+    const checklistItems = [
+      { id: "c1", en: "I watched the video once.", zh: "先看一次影片" },
+      { id: "c2", en: "I read the transcript.", zh: "閱讀雙語逐字稿" },
+      { id: "c3", en: "I learned the key words.", zh: "複習重點單字" },
+      { id: "c4", en: "I practiced shadowing.", zh: "跟著句子做 shadowing" },
+      { id: "c5", en: "I finished the exercises.", zh: "完成練習題" },
+      { id: "c6", en: "I watched the video again.", zh: "再看一次影片大聲說" }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with localStorage persistence)
+    // =========================================================================
+    const STORAGE_KEY = 'english1314_weekend_state_v1';
+    let state = {
+      currentCategory: 'core',
+      speed: 1.0,
+      showZh: true,
+      showChunks: true,
+      practicedKeys: [],
+      checkedIds: []
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state.practicedKeys = Array.isArray(parsed.practicedKeys) ? parsed.practicedKeys : [];
+        state.checkedIds = Array.isArray(parsed.checkedIds) ? parsed.checkedIds : [];
+      }
+    } catch (e) {
+      console.warn('Could not read localStorage', e);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          practicedKeys: state.practicedKeys,
+          checkedIds: state.checkedIds
+        }));
+      } catch (e) {
+        console.warn('Could not save localStorage', e);
+      }
+    }
+
+    // =========================================================================
+    // TEXT-TO-SPEECH (Web Speech API)
+    // =========================================================================
+    function speakText(text, customRate) {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('tts-warning').classList.remove('hidden');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = customRate || state.speed;
+
+      // Pick a pleasant en-US voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const enUSVoice = voices.find(v => v.lang === 'en-US' && v.localService) ||
+                        voices.find(v => v.lang === 'en-US') ||
+                        voices.find(v => v.lang.startsWith('en'));
+      if (enUSVoice) utterance.voice = enUSVoice;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if (!('speechSynthesis' in window)) {
+      document.getElementById('tts-warning').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // OVERALL PROGRESS
+    // =========================================================================
+    function updateOverallProgress() {
+      // Total unique sentences across categories + checklist items
+      const totalCore = sentencesData.core.length;
+      const practicedCoreCount = sentencesData.core.filter((_, i) => state.practicedKeys.includes(`core-${i}`)).length;
+      const checklistCount = state.checkedIds.length;
+      const totalItems = totalCore + checklistItems.length;
+      const doneItems = practicedCoreCount + checklistCount;
+      const pct = Math.round((doneItems / totalItems) * 100);
+
+      document.getElementById('progress-text').textContent = `${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('bg-sage', 'text-white', 'shadow-sm');
+          b.classList.add('text-ink-muted', 'hover:bg-stone-100');
+        });
+        btn.classList.add('bg-sage', 'text-white', 'shadow-sm');
+        btn.classList.remove('text-ink-muted', 'hover:bg-stone-100');
+
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.add('hidden');
+        });
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+      });
+    });
+
+    // =========================================================================
+    // MODULE 1: SHADOWING STUDIO
+    // =========================================================================
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat.id === state.currentCategory;
+        return `
+          <button data-cat="${cat.id}"
+            class="cat-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all border ${
+              isActive
+                ? 'bg-terracotta text-white border-terracotta shadow-sm'
+                : 'bg-cream text-ink-muted border-stone-200 hover:border-terracotta/40 hover:text-ink'
+            }">
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          state.currentCategory = pill.getAttribute('data-cat');
+          renderCategoryPills();
+          renderSentences();
+        });
+      });
+    }
+
+    function renderSentences() {
+      const container = document.getElementById('sentences-container');
+      const list = sentencesData[state.currentCategory];
+
+      container.innerHTML = list.map((item, idx) => {
+        const key = `${state.currentCategory}-${idx}`;
+        const isPracticed = state.practicedKeys.includes(key);
+        const displayEn = state.showChunks
+          ? item.chunk.replace(/\//g, '<span class="text-terracotta font-bold mx-1.5">/</span>')
+          : item.en;
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-card border transition-all ${
+            isPracticed ? 'border-sage/40 bg-sage-soft/30' : 'border-stone-200/60'
+          }">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <span class="shrink-0 w-7 h-7 rounded-full bg-cream border border-stone-200 text-xs font-bold text-ink-muted flex items-center justify-center mt-0.5">
+                  ${idx + 1}
+                </span>
+                <div>
+                  <p class="text-base sm:text-lg font-semibold text-ink leading-snug">
+                    ${displayEn}
+                  </p>
+                  ${state.showZh ? `<p class="text-sm text-ink-muted mt-1">${item.zh}</p>` : ''}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0 pl-10 sm:pl-0">
+                <button data-speak-idx="${idx}"
+                  class="play-sentence-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-soft text-sage hover:bg-sage hover:text-white transition-all flex items-center gap-1.5">
+                  <span>🔊</span> 播放
+                </button>
+                <button data-practice-key="${key}"
+                  class="practice-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                    isPracticed
+                      ? 'bg-sage text-white border-sage'
+                      : 'bg-cream text-ink-muted border-stone-200 hover:border-sage/50 hover:text-sage'
+                  }">
+                  ${isPracticed ? '已練習 ✓' : '標記已練習'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.play-sentence-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-speak-idx'));
+          speakText(list[i].en);
+        });
+      });
+
+      container.querySelectorAll('.practice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-practice-key');
+          if (state.practicedKeys.includes(key)) {
+            state.practicedKeys = state.practicedKeys.filter(k => k !== key);
+          } else {
+            state.practicedKeys.push(key);
+          }
+          saveState();
+          renderSentences();
+          updateOverallProgress();
+        });
+      });
+    }
+
+    // Speed buttons
+    document.getElementById('speed-075').addEventListener('click', () => {
+      state.speed = 0.75;
+      document.getElementById('speed-075').classList.add('bg-sage', 'text-white', 'shadow-sm');
+      document.getElementById('speed-075').classList.remove('text-ink-muted');
+      document.getElementById('speed-100').classList.remove('bg-sage', 'text-white', 'shadow-sm');
+      document.getElementById('speed-100').classList.add('text-ink-muted');
+    });
+
+    document.getElementById('speed-100').addEventListener('click', () => {
+      state.speed = 1.0;
+      document.getElementById('speed-100').classList.add('bg-sage', 'text-white', 'shadow-sm');
+      document.getElementById('speed-100').classList.remove('text-ink-muted');
+      document.getElementById('speed-075').classList.remove('bg-sage', 'text-white', 'shadow-sm');
+      document.getElementById('speed-075').classList.add('text-ink-muted');
+    });
+
+    // Toggle Chinese
+    const toggleZhBtn = document.getElementById('toggle-zh');
+    toggleZhBtn.addEventListener('click', () => {
+      state.showZh = !state.showZh;
+      toggleZhBtn.className = `inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
+        state.showZh
+          ? 'bg-sage-soft text-sage border-sage/25'
+          : 'bg-cream text-ink-muted border-stone-200'
+      }`;
+      renderSentences();
+    });
+
+    // Toggle Chunks
+    const toggleChunksBtn = document.getElementById('toggle-chunks');
+    toggleChunksBtn.addEventListener('click', () => {
+      state.showChunks = !state.showChunks;
+      toggleChunksBtn.className = `inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
+        state.showChunks
+          ? 'bg-terracotta-soft text-terracotta border-terracotta/25'
+          : 'bg-cream text-ink-muted border-stone-200'
+      }`;
+      renderSentences();
+    });
+
+    // =========================================================================
+    // MODULE 2: FLASHCARDS
+    // =========================================================================
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcards-grid');
+      grid.innerHTML = vocabData.map((v, i) => `
+        <div class="flip-card h-44 cursor-pointer" data-card-idx="${i}">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front bg-white border border-stone-200/70 shadow-card p-5 flex flex-col items-center justify-center text-center">
+              <p class="text-xl font-bold text-ink">${v.word}</p>
+              <p class="text-xs text-ink-muted mt-1.5 font-mono">${v.ipa}</p>
+              <button data-speak-word="${v.word}"
+                class="speak-vocab-btn mt-4 px-3 py-1.5 rounded-full text-xs font-semibold bg-sage-soft text-sage hover:bg-sage hover:text-white transition-all">
+                🔊 發音
+              </button>
+              <span class="absolute bottom-2.5 right-3 text-[10px] text-stone-400">點擊翻面</span>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-sage text-white shadow-card p-5 flex flex-col items-center justify-center text-center">
+              <p class="text-xs uppercase tracking-wider text-sage-soft/90 mb-1">${v.word}</p>
+              <p class="text-lg font-bold">${v.zh}</p>
+              <button data-speak-word="${v.word}"
+                class="speak-vocab-btn mt-4 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 text-white transition-all">
+                🔊 再聽一次
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.speak-vocab-btn')) return;
+          card.classList.toggle('flipped');
+        });
+      });
+
+      grid.querySelectorAll('.speak-vocab-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          speakText(btn.getAttribute('data-speak-word'), 0.9);
+        });
+      });
+    }
+
+    let allFlipped = false;
+    document.getElementById('flip-all-btn').addEventListener('click', () => {
+      allFlipped = !allFlipped;
+      document.querySelectorAll('.flip-card').forEach(card => {
+        card.classList.toggle('flipped', allFlipped);
+      });
+    });
+
+    // =========================================================================
+    // MODULE 3: QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      // A. True/False
+      const tfContainer = document.getElementById('tf-container');
+      tfContainer.innerHTML = tfQuestions.map((item, i) => `
+        <div class="p-3.5 rounded-xl bg-cream/70 border border-stone-200/70" id="tf-row-${i}">
+          <p class="text-sm font-medium text-ink mb-2.5">${i + 1}. ${item.q}</p>
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
+              <input type="radio" name="tf-${i}" value="true" class="accent-sage w-4 h-4"> True
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-sm cursor-pointer">
+              <input type="radio" name="tf-${i}" value="false" class="accent-sage w-4 h-4"> False
+            </label>
+            <span id="tf-fb-${i}" class="text-xs font-bold ml-auto"></span>
+          </div>
+        </div>
+      `).join('');
+
+      // B. Matching
+      const matchContainer = document.getElementById('match-container');
+      matchContainer.innerHTML = matchQuestions.map((item, i) => `
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-cream/70 border border-stone-200/70" id="match-row-${i}">
+          <span class="text-sm font-medium text-ink">${i + 1}. ${item.zh}</span>
+          <div class="flex items-center gap-2.5">
+            <select id="match-sel-${i}" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-sage/40">
+              <option value="">選擇...</option>
+              <option value="A">A. Sleep In</option>
+              <option value="B">B. Go Blank</option>
+              <option value="C">C. Take It Easy</option>
+              <option value="D">D. Recharge</option>
+              <option value="E">E. Peaceful</option>
+            </select>
+            <span id="match-fb-${i}" class="text-xs font-bold w-16 text-right"></span>
+          </div>
+        </div>
+      `).join('');
+
+      // C. Fill in the Blanks
+      const fillContainer = document.getElementById('fill-container');
+      fillContainer.innerHTML = fillQuestions.map((item, i) => `
+        <div class="p-3.5 rounded-xl bg-cream/70 border border-stone-200/70" id="fill-row-${i}">
+          <div class="flex flex-wrap items-center gap-1.5 text-sm font-medium text-ink">
+            <span>${i + 1}. ${item.before}</span>
+            <input type="text" id="fill-inp-${i}" placeholder="輸入單字"
+              class="w-36 px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-sm font-semibold text-sage focus:outline-none focus:ring-2 focus:ring-sage/40">
+            <span>${item.after}</span>
+            <span id="fill-fb-${i}" class="text-xs font-bold ml-auto"></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Grade True/False
+    document.getElementById('grade-tf').addEventListener('click', () => {
+      let score = 0;
+      tfQuestions.forEach((item, i) => {
+        const selected = document.querySelector(`input[name="tf-${i}"]:checked`);
+        const fb = document.getElementById(`tf-fb-${i}`);
+        if (!selected) {
+          fb.textContent = '請作答';
+          fb.className = 'text-xs font-bold ml-auto text-terracotta';
+          return;
+        }
+        const isCorrect = (selected.value === 'true') === item.ans;
+        if (isCorrect) {
+          score++;
+          fb.textContent = '✓ 正確';
+          fb.className = 'text-xs font-bold ml-auto text-sage';
+        } else {
+          fb.textContent = `✗ 正確答案：${item.ans ? 'True' : 'False'}`;
+          fb.className = 'text-xs font-bold ml-auto text-terracotta';
+        }
+      });
+      const scoreEl = document.getElementById('tf-score');
+      scoreEl.textContent = `得分：${score} / ${tfQuestions.length}`;
+      scoreEl.className = `text-xs font-bold px-3 py-1 rounded-full ${score === tfQuestions.length ? 'bg-sage-soft text-sage' : 'bg-terracotta-soft text-terracotta-dark'}`;
+    });
+
+    document.getElementById('reset-tf').addEventListener('click', () => {
+      tfQuestions.forEach((_, i) => {
+        document.querySelectorAll(`input[name="tf-${i}"]`).forEach(r => r.checked = false);
+        document.getElementById(`tf-fb-${i}`).textContent = '';
+      });
+      const scoreEl = document.getElementById('tf-score');
+      scoreEl.textContent = '尚未批改';
+      scoreEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-cream text-ink-muted';
+    });
+
+    // Grade Matching
+    document.getElementById('grade-match').addEventListener('click', () => {
+      let score = 0;
+      matchQuestions.forEach((item, i) => {
+        const val = document.getElementById(`match-sel-${i}`).value;
+        const fb = document.getElementById(`match-fb-${i}`);
+        if (!val) {
+          fb.textContent = '未選';
+          fb.className = 'text-xs font-bold w-16 text-right text-terracotta';
+          return;
+        }
+        if (val === item.ans) {
+          score++;
+          fb.textContent = '✓ 正確';
+          fb.className = 'text-xs font-bold w-16 text-right text-sage';
+        } else {
+          fb.textContent = `✗ 應為 ${item.ans}`;
+          fb.className = 'text-xs font-bold w-16 text-right text-terracotta';
+        }
+      });
+      const scoreEl = document.getElementById('match-score');
+      scoreEl.textContent = `得分：${score} / ${matchQuestions.length}`;
+      scoreEl.className = `text-xs font-bold px-3 py-1 rounded-full ${score === matchQuestions.length ? 'bg-sage-soft text-sage' : 'bg-terracotta-soft text-terracotta-dark'}`;
+    });
+
+    document.getElementById('reset-match').addEventListener('click', () => {
+      matchQuestions.forEach((_, i) => {
+        document.getElementById(`match-sel-${i}`).value = '';
+        document.getElementById(`match-fb-${i}`).textContent = '';
+      });
+      const scoreEl = document.getElementById('match-score');
+      scoreEl.textContent = '尚未批改';
+      scoreEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-cream text-ink-muted';
+    });
+
+    // Grade Fill in the Blanks
+    document.getElementById('grade-fill').addEventListener('click', () => {
+      let score = 0;
+      fillQuestions.forEach((item, i) => {
+        const val = document.getElementById(`fill-inp-${i}`).value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const fb = document.getElementById(`fill-fb-${i}`);
+        if (!val) {
+          fb.textContent = '請填寫';
+          fb.className = 'text-xs font-bold ml-auto text-terracotta';
+          return;
+        }
+        if (val === item.ans) {
+          score++;
+          fb.textContent = '✓ 正確';
+          fb.className = 'text-xs font-bold ml-auto text-sage';
+        } else {
+          fb.textContent = `✗ 答案：${item.ans}`;
+          fb.className = 'text-xs font-bold ml-auto text-terracotta';
+        }
+      });
+      const scoreEl = document.getElementById('fill-score');
+      scoreEl.textContent = `得分：${score} / ${fillQuestions.length}`;
+      scoreEl.className = `text-xs font-bold px-3 py-1 rounded-full ${score === fillQuestions.length ? 'bg-sage-soft text-sage' : 'bg-terracotta-soft text-terracotta-dark'}`;
+    });
+
+    document.getElementById('reset-fill').addEventListener('click', () => {
+      fillQuestions.forEach((_, i) => {
+        document.getElementById(`fill-inp-${i}`).value = '';
+        document.getElementById(`fill-fb-${i}`).textContent = '';
+      });
+      const scoreEl = document.getElementById('fill-score');
+      scoreEl.textContent = '尚未批改';
+      scoreEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-cream text-ink-muted';
+    });
+
+    // =========================================================================
+    // MODULE 4: SPEAK & WRITE
+    // =========================================================================
+    function renderSpeakWrite() {
+      const qContainer = document.getElementById('questions-container');
+      qContainer.innerHTML = speakingQuestions.map((q, i) => `
+        <div class="p-4 rounded-xl bg-cream/70 border border-stone-200/70 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-ink">${i + 1}. ${q.en}</p>
+            <p class="text-xs text-ink-muted mt-0.5">${q.zh}</p>
+          </div>
+          <button data-q-speak="${q.en}" class="q-speak-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-sage hover:bg-sage hover:text-white transition-all">
+            🔊 聽問題
+          </button>
+        </div>
+      `).join('');
+
+      qContainer.querySelectorAll('.q-speak-btn').forEach(btn => {
+        btn.addEventListener('click', () => speakText(btn.getAttribute('data-q-speak')));
+      });
+
+      const startersContainer = document.getElementById('starters-container');
+      const writingArea = document.getElementById('writing-area');
+      startersContainer.innerHTML = sentenceStarters.map(s => `
+        <button data-starter="${s}"
+          class="starter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-sage-soft text-sage border border-sage/20 hover:bg-sage hover:text-white transition-all">
+          + ${s.trim()}
+        </button>
+      `).join('');
+
+      startersContainer.querySelectorAll('.starter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const textToAdd = btn.getAttribute('data-starter');
+          const prefix = writingArea.value && !writingArea.value.endsWith(' ') && !writingArea.value.endsWith('\n') ? '\n' : '';
+          writingArea.value += prefix + textToAdd;
+          writingArea.focus();
+          updateWritingStats();
+        });
+      });
+
+      writingArea.addEventListener('input', updateWritingStats);
+    }
+
+    function updateWritingStats() {
+      const text = document.getElementById('writing-area').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const sentences = text ? text.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
+      document.getElementById('word-count').textContent = words;
+      document.getElementById('sentence-count').textContent = sentences;
+    }
+
+    document.getElementById('toggle-model-btn').addEventListener('click', () => {
+      const box = document.getElementById('model-answer-box');
+      const btn = document.getElementById('toggle-model-btn');
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      btn.textContent = isHidden ? '隱藏參考範例 (Hide Model Answer)' : '顯示參考範例 (Show Model Answer)';
+    });
+
+    document.getElementById('clear-writing-btn').addEventListener('click', () => {
+      document.getElementById('writing-area').value = '';
+      updateWritingStats();
+    });
+
+    document.getElementById('read-writing-btn').addEventListener('click', () => {
+      const text = document.getElementById('writing-area').value.trim();
+      if (text) speakText(text);
+    });
+
+    document.getElementById('play-model-btn').addEventListener('click', () => {
+      speakText("My weekend was simple but really nice. I mostly stayed home and recharged. I made coffee and had breakfast at home. I did not do much, but I felt better afterward.");
+    });
+
+    // =========================================================================
+    // MODULE 5: REVIEW CHECKLIST
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = checklistItems.map(item => {
+        const checked = state.checkedIds.includes(item.id);
+        return `
+          <label class="flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition-all ${
+            checked ? 'bg-sage-soft/50 border-sage/35' : 'bg-cream/60 border-stone-200/70 hover:border-sage/30'
+          }">
+            <input type="checkbox" data-check-id="${item.id}" ${checked ? 'checked' : ''}
+              class="check-item mt-0.5 w-5 h-5 rounded accent-sage cursor-pointer">
+            <div>
+              <p class="text-sm sm:text-base font-semibold ${checked ? 'text-sage line-through decoration-sage/60' : 'text-ink'}">${item.en}</p>
+              <p class="text-xs sm:text-sm text-ink-muted mt-0.5">${item.zh}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.check-item').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.getAttribute('data-check-id');
+          if (cb.checked) {
+            if (!state.checkedIds.includes(id)) state.checkedIds.push(id);
+          } else {
+            state.checkedIds = state.checkedIds.filter(x => x !== id);
+          }
+          saveState();
+          renderChecklist();
+          updateOverallProgress();
+        });
+      });
+    }
+
+    // =========================================================================
+    // INITIALIZE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryPills();
+      renderSentences();
+      renderFlashcards();
+      renderQuiz();
+      renderSpeakWrite();
+      renderChecklist();
+      updateOverallProgress();
+    });
+  </script>
+</body>
+</html>
